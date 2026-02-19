@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">All Orders</h2>
+
+<div class="card shadow">
+    <div class="card-body">
+
+        <table class="table table-bordered table-striped align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Delivery Boy</th>
+                    <th>Assign</th>
+                    <th>Payment</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>{{ order.id }}</td>
+
+                    <td>{{ order.customer_name }}</td>
+
+                    <td class="text-success fw-bold">
+                        ₹{{ order.total_price }}
+                    </td>
+
+                    <!-- STATUS -->
+                    <td>
+                        {% if order.status == "Pending" %}
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        {% elif order.status == "Assigned" %}
+                            <span class="badge bg-primary">Assigned</span>
+                        {% elif order.status == "Delivered" %}
+                            <span class="badge bg-success">Delivered</span>
+                        {% else %}
+                            <span class="badge bg-secondary">{{ order.status }}</span>
+                        {% endif %}
+                    </td>
+
+                    <!-- DELIVERY BOY -->
+                    <td>
+                        {% if order.delivery_name %}
+                            <span class="badge bg-info">
+                                {{ order.delivery_name }}
+                            </span>
+                        {% else %}
+                            <span class="badge bg-danger">
+                                Not Assigned
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <!-- ASSIGN DELIVERY -->
+                    <td>
+                        {% if not order.delivery_name %}
+                        <form action="/assign_delivery/{{ order.id }}" method="POST">
+                            <div class="input-group input-group-sm">
+                                <select name="delivery_id" class="form-select" required>
+                                    <option value="">Select</option>
+                                    {% for d in delivery_boys %}
+                                        <option value="{{ d.id }}">
+                                            {{ d.name }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                                <button class="btn btn-dark btn-sm">
+                                    Assign
+                                </button>
+                            </div>
+                        </form>
+                        {% else %}
+                            <span class="text-muted">Already Assigned</span>
+                        {% endif %}
+                    </td>
+
+                    <!-- PAYMENT STATUS -->
+                    <td>
+                        {% if order.payment_status == "Paid" %}
+                            <span class="badge bg-success">Paid</span>
+                        {% elif order.payment_status == "Pending" %}
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        {% else %}
+                            <span class="badge bg-secondary">
+                                {{ order.payment_status }}
+                            </span>
+                        {% endif %}
+                    </td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Customer Dashboard</h2>
+
+<form method="GET" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="search" class="form-control" placeholder="Search food...">
+        <button class="btn btn-primary">Search</button>
+    </div>
+</form>
+
+<div class="row">
+{% for item in items %}
+    <div class="col-md-4">
+        <div class="card shadow mb-4">
+            <div class="card-body">
+                <h5 class="card-title">{{ item.name }}</h5>
+                <p class="card-text">{{ item.description }}</p>
+                <h6 class="text-success">₹{{ item.price }}</h6>
+                <a href="/add_to_cart/{{ item.id }}" class="btn btn-success w-100">Add to Cart</a>
+            </div>
+        </div>
+    </div>
+{% endfor %}
+</div>
+
+<a href="/cart" class="btn btn-dark">View Cart</a>
+
+{% endblock %}

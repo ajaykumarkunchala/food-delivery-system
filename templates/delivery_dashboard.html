@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">Delivery Dashboard</h2>
+
+{% for order in orders %}
+<div class="card shadow mb-3">
+    <div class="card-body">
+        <h5>Order #{{ order.id }}</h5>
+        <p><strong>Customer:</strong> {{ order.name }}</p>
+        <p><strong>Total:</strong> ₹{{ order.total_price }}</p>
+        <p><strong>Address:</strong> {{ order.address }}</p>
+        <p><strong>Phone:</strong> {{ order.phone }}</p>
+        <p><strong>Status:</strong> 
+            <span class="badge bg-info">{{ order.status }}</span>
+        </p>
+
+        {% if order.status != "Delivered" %}
+        <a href="/mark_delivered/{{ order.id }}" 
+           class="btn btn-success">Mark as Delivered</a>
+        {% endif %}
+    </div>
+</div>
+{% endfor %}
+
+{% endblock %}
